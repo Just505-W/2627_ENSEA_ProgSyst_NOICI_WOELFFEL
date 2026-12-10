@@ -24,7 +24,7 @@ Dans ce compte rendu, vous trouverez :
 
 ## Question 1
 
-Pour créer un micro shell, nous avons commencé par insérer le makefile utilisé en TD (ou plus exactement Mr Papazoglou nous l'a fait). Ainsi lors de la compilation dans leterminal, les warnings sont affichés dans tout les fichiers .C, cela permet aussi de clean c'est à dire de supprimer tout les objets sans toucher aux fichier sources (.c, .h).
+Pour créer un micro shell, nous avons commencé par insérer le makefile utilisé en TD (ou plus exactement Mr Papazoglou nous l'a fait). Ainsi lors de la compilation dans le terminal, les warnings sont affichés dans tout les fichiers .c, cela permet aussi de clean c'est à dire de supprimer tout les objets sans toucher aux fichier sources (.c, .h).
 
 Pour la partie code, il faut tout d'abord créer une fonction main qui prends en argument un entier argc et un pointeur argv. Ainsi c'est dans cette fonction que l'on va écrire les messages de bienvenue. Comme demandé dans le TD nous n'utilisons pas "prinf" mais "write".
 
@@ -35,7 +35,7 @@ write (STDOUT_FILENO, welcome_message_line,strlen(welcome_message_line));
 - welcome_message_line = chaine de caractères à afficher
 - strlen(welcome_message_line) = réccupère la longueur de la chaine de caractère.
 
-Enfin pour complier il faut taper "make" dans le terminal puis ".q1" pour executer le fichier q1.c.
+Enfin pour complier il faut taper "make" dans le terminal puis "/.q1" pour executer le fichier q1.c.
 
 ## Question 2 & 3
 
@@ -55,9 +55,11 @@ Grâce à un fork(), après l'execution de fortune (enfant de enseash qui meurt 
 
 Nous avons pu correctement affiché que le programme s'est bien fini (lorsqu'il est fini) et qu'il a été kill (lorsqu'il est kill).
 
-
+<img width="819" height="181" alt="Screenshot From 2026-12-10 11-37-31" src="https://github.com/user-attachments/assets/af302d67-a1e5-4a00-8491-aec460ea7d1d" />
 
 Nous avons demandé à l'IA de nous aider à comprendre le waitip et à l'integrer correctement dans notre code. Elle nous également permit de comprendre le WIFEXIT, nous avons cependant repris le code depuis les slides de cours.
+
+C'est fini pour cette séance !  Nous avons hâte de vous rettrouver pour la suite !
 
 
 
