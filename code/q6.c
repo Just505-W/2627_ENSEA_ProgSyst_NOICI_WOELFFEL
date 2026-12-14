@@ -64,6 +64,26 @@ int main(int argc, char **argv){
                 waitpid(pid, &status, 0);
             }
         }
+
+        // Pour la question 6, on reprends le teste de la commande fortune mais on remplace le test de la commande par hostname -i
+        //hostaname -i
+        if(strncmp(buffer, "hostname -i", 11) == 0){
+            pid_t pid = fork();
+            if(pid == -1){
+                perror("fork");
+                exit(EXIT_FAILURE);
+            }
+            else if(pid == 0){
+                execlp("hostname", "hostname", "-i", NULL);
+                perror("execlp");
+                exit(EXIT_FAILURE);
+            }
+            else{
+                waitpid(pid, &status, 0);
+            }
+        }
+
+
         // test other commands
         else{
             write(STDOUT_FILENO, buffer, strlen(buffer));
@@ -82,6 +102,9 @@ int main(int argc, char **argv){
             clock_gettime(CLOCK_MONOTONIC, &now);
             printf("[exit: %d | %ld ns]\n", WTERMSIG(status), now.tv_sec);
         }
+
+        
+
 
     }
     return EXIT_SUCCESS;
