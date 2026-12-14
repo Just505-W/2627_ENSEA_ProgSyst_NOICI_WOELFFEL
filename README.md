@@ -134,7 +134,9 @@ Vous trouverez dans les fichiers du git les codes et voici donc une illustration
 
 Nous avons, comme vous pouvez le voir ci-dessus, des temps d'éxecution en ms et non en ns, ce qui semble cohérent.
 
-## Question 7
+## Conclusion
+
+Nous sommes arrivées à la fin du temps imparti. En conclusion, nous pouvons dire que nous avons appris beaucoup de choses !
 
 
 
