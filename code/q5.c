@@ -4,6 +4,8 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h> 
+#include <time.h>
+
 
 #define BUFFER_SIZE 1024
 const char *welcome_message_line = "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
@@ -14,19 +16,14 @@ int main(int argc, char **argv){
     
     char buffer[BUFFER_SIZE];
     int status;
+    struct timespec start, now;
+
 
     write(STDOUT_FILENO, welcome_message_line, strlen(welcome_message_line));
 
     while(1){
         write(STDOUT_FILENO, prompt, strlen(prompt));
         read(STDIN_FILENO, buffer, sizeof(buffer));
-
-        if (WIFEXITED(status)) {
-            printf("[exit]: %d\n", WEXITSTATUS(status));
-        } else if (WIFSIGNALED(status)) {
-            printf("[exit]: %d\n", WTERMSIG(status));
-        }
-
 
 
         // test Exit + Ctrl + D (EOF)
@@ -71,9 +68,23 @@ int main(int argc, char **argv){
         else{
             write(STDOUT_FILENO, buffer, strlen(buffer));
         }
+
+
+        // on prend le temps à ce point ci 
+        clock_gettime(CLOCK_MONOTONIC, &start);          //temps écoulé depuis un point fixe arbitraire, non affecté par les changements d'heure système 
+
+
+        if (WIFEXITED(status)) {
+            clock_gettime(CLOCK_MONOTONIC, &now);       // On a la différence de temps ici
+            printf("[exit: %d | %ld ns]\n", WEXITSTATUS(status), now.tv_sec);
+        } 
+        else if (WIFSIGNALED(status)) {
+            clock_gettime(CLOCK_MONOTONIC, &now);
+            printf("[exit: %d | %ld ns]\n", WTERMSIG(status), now.tv_sec);
+        }
+
+
     }
     return EXIT_SUCCESS;
-
-
 
 }
