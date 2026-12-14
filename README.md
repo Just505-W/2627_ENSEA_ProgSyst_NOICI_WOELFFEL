@@ -80,6 +80,52 @@ Les ajouts dans notre code par rapport au code de la question 4 :
 
 📑 Petit tips ! Pour créer un nouveau code, on peut utiliser la commande git : "cp q5.c q6.c". cp permet de dupliquer le premier argument et de le renommer comme le deuxième argument.
 
+Voici une magnifique capture d'écran de notre avancement : 
+
+<img width="464" height="143" alt="Screenshot From 2026-12-14 09-17-20" src="https://github.com/user-attachments/assets/9f0599d8-ac12-4ea4-a4c9-4d096cacf723" />
+
+## Question 6
+
+Pour la question 6, nous avons simplement repris le même code que pour l'invocation du programme fortune. Nous avons cependant changé le if pour un elsif. Voici le code :
+
+// Pour la question 6, on reprends le teste de la commande fortune mais on remplace le test de la commande par hostname -i
+        //hostaname -i
+        if(strncmp(buffer, "hostname -i", 11) == 0){
+            pid_t pid = fork();
+            if(pid == -1){
+                perror("fork");
+                exit(EXIT_FAILURE);
+            }
+            else if(pid == 0){
+                execlp("hostname", "hostname", "-i", NULL);
+                perror("execlp");
+                exit(EXIT_FAILURE);
+            }
+            else{
+                waitpid(pid, &status, 0);
+            }
+        }
+
+Lors d'un test, nous avons vu soudainement apparaitre un code d'exit diffrérent : [exit : 4]. 
+
+<img width="606" height="314" alt="Screenshot From 2026-12-14 11-02-09" src="https://github.com/user-attachments/assets/000a7a13-d203-4601-8a9a-e1c6aaf307de" />
+
+Après passage du professeur encadrant, nous allons changer notre code. En effet, notre code n'est pas fonctionnel, il ne marche que pour hostname -i et pas pour d'autres commande alors que la question nous demandait de généraliser un code qui irait comparer une chaine de caractère avec celles liéées à chaque programmes. Nous avons donc commencé par récupérer la défintion de chaque "-..." ("-a", "i", etc..), mais nous n'arrivions pas à faire quoi que ce soit de ces arguments.
+
+Nous avons finalement opté pour une aide technologico-cosmique (alias Copilote). Ce qu'il nous a permit de comprendre et de résoudre :
+
+- Nous lançions deux fois fortune, une première fois sans argument avant le traitement générique puis une deuxième fois. Nous avons donc retirer ce doublon et les programmes hostname -i et fortune -s osfortune, passent maintenant par le même execvp (ce qui veut dire qu'ils ne sont executé qu'une seule fois en même temps). 
+- De plus il y avait une erreur sur l'index i qui n'était pas remis à zero à chaque saisie. 
+- Grâce à Copilote notre code s'est amélioré, la structure est plus claire (code propre)
+- Il a également réussi à régler le problème du ctrl D qui ne fonctionnait pas
+- Les temps d'executions qui étaient en ns et qui sont maientenat en ms
+
+Nous avons compilé et executé le programme et la commande hostname -i fonctionne mais pas le fortune -s osfortune car c'est un programme qu'il faut importer (comme fortune auparavant).
+
+Vous trouverez dans les fichiers du git les codes et voici donc une illustration photo de la bonne execution du code : 
+
+
+
 
 
 
