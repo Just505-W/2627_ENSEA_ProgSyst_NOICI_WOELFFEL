@@ -24,7 +24,7 @@ Dans ce compte rendu, vous trouverez :
 
 ## Question 1
 
-Pour créer un micro shell, nous avons commencé par insérer le makefile utilisé en TD (ou plus exactement Mr Papazoglou nous l'a fait). Ainsi lors de la compilation dans leterminal, les warnings sont affichés dans tout les fichiers .C, cela permet aussi de clean c'est à dire de supprimer tout les objets sans toucher aux fichier sources (.c, .h).
+Pour créer un micro shell, nous avons commencé par insérer le makefile utilisé en TD (ou plus exactement Mr Papazoglou nous l'a fait). Ainsi lors de la compilation dans le terminal, les warnings sont affichés dans tout les fichiers .c, cela permet aussi de clean c'est à dire de supprimer tout les objets sans toucher aux fichier sources (.c, .h).
 
 Pour la partie code, il faut tout d'abord créer une fonction main qui prends en argument un entier argc et un pointeur argv. Ainsi c'est dans cette fonction que l'on va écrire les messages de bienvenue. Comme demandé dans le TD nous n'utilisons pas "prinf" mais "write".
 
@@ -35,7 +35,7 @@ write (STDOUT_FILENO, welcome_message_line,strlen(welcome_message_line));
 - welcome_message_line = chaine de caractères à afficher
 - strlen(welcome_message_line) = réccupère la longueur de la chaine de caractère.
 
-Enfin pour complier il faut taper "make" dans le terminal puis ".q1" pour executer le fichier q1.c.
+Enfin pour complier il faut taper "make" dans le terminal puis "./q1" pour executer le fichier q1.c.
 
 ## Question 2 & 3
 
@@ -55,9 +55,37 @@ Grâce à un fork(), après l'execution de fortune (enfant de enseash qui meurt 
 
 Nous avons pu correctement affiché que le programme s'est bien fini (lorsqu'il est fini) et qu'il a été kill (lorsqu'il est kill).
 
-
+<img width="819" height="181" alt="Screenshot From 2026-12-10 11-37-31" src="https://github.com/user-attachments/assets/af302d67-a1e5-4a00-8491-aec460ea7d1d" />
 
 Nous avons demandé à l'IA de nous aider à comprendre le waitip et à l'integrer correctement dans notre code. Elle nous également permit de comprendre le WIFEXIT, nous avons cependant repris le code depuis les slides de cours.
+
+Pour le moment nous avons seulement des "exit : 0" car nous avons uniquement des commandes simples, peut être réussirons-nous à faire apparaitre le "exit : 9" lors de la prochaine séance.
+
+C'est fini pour cette séance !  Nous avons hâte de vous rettrouver pour la suite !
+
+Rebonjour ! Nous revoilà repartis pour une nouvelle aventure !
+
+📑 Petit tips ! Si le message d'erreur "no such file directory" apparait, il faut suivre attentivement ces étapes : 
+
+- copier le chemin d'accès du fichier à complier
+- taper dans le terminal "cd dir [chemin d'accès]" (-> cela permet de dire à la machine où se trouve le fichier lors de la compilation)
+
+## Question 5
+
+Les ajouts dans notre code par rapport au code de la question 4 :
+
+- clock_gettime permet de reccupérer le temps 
+- structure en if qui perme te reccupérer le temps d'execution du programme si le code de sortie de fortune est lancé (WIFEXITED) 
+- nous avons également remarqué que dans notre code, les temps étaient mesurées en ns et pas en ms, nous avons donc (par échec de conversion en ms) décidé de garder les temps en ns.
+
+📑 Petit tips ! Pour créer un nouveau code, on peut utiliser la commande git : "cp q5.c q6.c". cp permet de dupliquer le premier argument et de le renommer comme le deuxième argument.
+
+
+
+
+
+
+
 
 
 
