@@ -10,8 +10,7 @@
 #define BUFFER_SIZE 1024
 #define MAX_ARGS (BUFFER_SIZE / 2 + 1)
 
-const char *welcome_message_line =
-    "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
+const char *welcome_message_line ="Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n";
 const char *prompt = "enseash$ ";
 const char *exit_message_line = "Merci d'avoir utilisé le Shell ENSEA. À bientôt !\n";
 
@@ -35,11 +34,25 @@ int main(int argc, char **argv){
         struct timespec start, end;
 
         write(STDOUT_FILENO, prompt, strlen(prompt));
-        read(STDIN_FILENO, buffer, sizeof(buffer));
+        bytes_read = read(STDIN_FILENO, buffer, sizeof(buffer) - 1);
+        if (bytes_read == 0) {
+            write(STDOUT_FILENO, exit_message_line, strlen(exit_message_line));
+            break;
+        }
+        if (bytes_read < 0) {
+            perror("read");
+            continue;
+        }
+        buffer[bytes_read] = '\0';
 
+        token = strtok_r(buffer, " \t\n", &saveptr);
+        while (token != NULL && argc < MAX_ARGS - 1) {
+            args[argc++] = token;
+            token = strtok_r(NULL, " \t\n", &saveptr);
+        }
+        args[argc] = NULL;
 
-        // test Exit + Ctrl + D (EOF)
-        if(strncmp(buffer, "exit", 4) == 0 || strncmp(buffer, "\x04", 1) == 0){
+        if (argc > 0 && strcmp(args[0], "exit") == 0) {
             write(STDOUT_FILENO, exit_message_line, strlen(exit_message_line));
             break;
         }
@@ -53,21 +66,21 @@ int main(int argc, char **argv){
             perror("clock_gettime");
             continue;
         }
-        // test fortune command
-        else if(strncmp(buffer, "fortune", 7) == 0){
-            pid_t pid = fork();
-            if(pid == -1){
-                perror("fork");
-                exit(EXIT_FAILURE);
-            }
-            else if(pid == 0){
-                execlp("fortune", "fortune", NULL);
-                perror("execlp");
-                exit(EXIT_FAILURE);
-            }
-            else{
-                waitpid(pid, &status, 0);
-            }
+
+        pid = fork();
+        if (pid == -1) {
+            perror("fork");
+            continue;
+        }
+        if (pid == 0) {
+            execvp(args[0], args);
+            perror("execvp");
+            _exit(127);
+        }
+
+        if (waitpid(pid, &status, 0) == -1) {
+            perror("waitpid");
+            continue;
         }
         // test other commands
         else{
